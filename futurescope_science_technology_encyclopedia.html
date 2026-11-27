@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061426">
+<meta name="description" content="A detailed learning hub exploring science, technology, physics, chemistry, biology, space, computing, engineering, energy and the environment.">
+<title>FutureScope — The Science & Technology Encyclopedia</title>
+<style>
+:root{
+ --bg:#061426;--bg2:#091b30;--panel:#10253e;--panel2:#142e4b;
+ --text:#eef7ff;--muted:#adc0d4;--cyan:#55e6df;--blue:#78aaff;
+ --gold:#ffd27a;--line:rgba(173,211,255,.17);--shadow:0 18px 55px #0005;
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 12% 12%,#16466a66,transparent 35%),radial-gradient(ellipse at 90% 40%,#0a716b38,transparent 32%),linear-gradient(140deg,#061426,#08182b 58%,#050f1d)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:radial-gradient(#b9f5ff 1px,transparent 1px);background-size:54px 54px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+header{position:sticky;top:0;z-index:20;background:#061426eF;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{max-width:1250px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:950;letter-spacing:1.5px;font-size:1.08rem;white-space:nowrap}.brand b{color:var(--cyan)}
+nav{display:flex;gap:17px;align-items:center;flex-wrap:wrap}nav a{font-size:.84rem;color:var(--muted)}nav a:hover{color:var(--cyan)}
+.menu-btn{display:none;background:transparent;border:1px solid var(--line);color:var(--text);padding:6px 10px;border-radius:8px}
+.wrap{max-width:1190px;margin:auto;padding-left:22px;padding-right:22px}
+.hero{min-height:650px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding-top:70px;padding-bottom:65px}
+.kicker{color:var(--cyan);font-size:.76rem;letter-spacing:3px;text-transform:uppercase;font-weight:850}
+h1{font-size:clamp(3rem,6.4vw,6rem);line-height:.99;letter-spacing:-3px;margin:17px 0 23px}
+h1 span{color:var(--cyan)}
+.lead{color:var(--muted);font-size:1.1rem;max-width:680px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{border:1px solid var(--line);padding:11px 18px;border-radius:10px;font-weight:800;display:inline-flex;align-items:center;gap:8px;transition:.22s}
+.btn.primary{background:linear-gradient(100deg,var(--cyan),var(--blue));color:#041426;border:0}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px #2bd9d544}
+.visual{min-height:390px;display:grid;place-items:center;position:relative}
+.globe{width:min(330px,72vw);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 27%,#c5fff4 0,#56c9d2 13%,#2474a2 39%,#12375f 65%,#07182f 77%);box-shadow:inset -28px -28px 60px #020b1d,0 0 80px #3ee2dc42;animation:drift 7s ease-in-out infinite}
+.globe:before{content:"";position:absolute;inset:-12%;border:1px solid #55e6df70;border-radius:50%;transform:rotate(-25deg) scaleY(.34)}
+.globe:after{content:"";position:absolute;inset:-20% -6%;border:1px solid #78aaff70;border-radius:50%;transform:rotate(38deg) scaleY(.35)}
+.moon{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:0 0 25px #ffd27a;top:15%;right:14%}
+@keyframes drift{50%{transform:translateY(-15px) rotate(7deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:35px;max-width:650px}
+.stat{border-left:2px solid var(--cyan);padding:4px 13px}.stat strong{display:block;font-size:1.3rem}.stat small{color:var(--muted)}
+section{padding-top:72px;padding-bottom:72px;scroll-margin-top:80px}
+.section-head{max-width:760px;margin-bottom:28px}.section-head h2{font-size:clamp(2rem,4.4vw,3.35rem);line-height:1.1;letter-spacing:-1.3px;margin:8px 0 13px}.section-head p{color:var(--muted);margin:0}
+.topic-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:25px 0}
+.search{flex:1;min-width:220px;background:#0c2037;border:1px solid var(--line);border-radius:10px;padding:12px 15px;color:var(--text);outline:none}
+.search:focus{border-color:var(--cyan)}
+.pill{background:#102842;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:99px;cursor:pointer}
+.pill.active,.pill:hover{color:#041426;background:var(--cyan);border-color:var(--cyan)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(145deg,#132d49eF,#0b1d32f2);border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 10px 30px #0002;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#55e6df80}
+.card .emoji{font-size:1.9rem}.card h3{margin:8px 0 7px;font-size:1.17rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
+.tag{display:inline-block;color:var(--cyan);font-size:.7rem;text-transform:uppercase;letter-spacing:1.3px;font-weight:850;margin-top:13px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+.detail{background:linear-gradient(145deg,#112a45,#0b1e34);border:1px solid var(--line);border-radius:16px;padding:23px}
+.detail h3{margin:0 0 9px;font-size:1.35rem}.detail p{color:var(--muted);margin:8px 0}
+.detail ul{padding-left:21px;color:var(--muted)}.detail li{margin:6px 0}
+.formula{background:#061426;border:1px solid #55e6df55;border-radius:10px;padding:12px 15px;margin:12px 0;color:#bafaf4;font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.note{border-left:3px solid var(--gold);padding:12px 15px;background:#ffd27a12;color:#e7d6b5;border-radius:0 9px 9px 0;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:.92rem}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+th{color:var(--cyan)}
+.timeline{border-left:2px solid var(--cyan);margin-left:10px;padding-left:22px}
+.timeline article{position:relative;margin:0 0 21px}.timeline article:before{content:"";position:absolute;left:-29px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.timeline h3{margin:0 0 3px}.timeline p{margin:0;color:var(--muted)}
+.accordion{border:1px solid var(--line);border-radius:12px;background:#10243b;margin:10px 0;overflow:hidden}
+.accordion summary{cursor:pointer;padding:15px 18px;font-weight:800}.accordion summary:hover{color:var(--cyan)}
+.accordion .inside{padding:0 18px 17px;color:var(--muted)}
+.quiz{background:linear-gradient(130deg,#123d52,#10233d);border:1px solid #55e6df55;border-radius:18px;padding:26px}
+.quiz h3{margin-top:0}.question{padding:14px 0;border-bottom:1px solid var(--line)}.question p{font-weight:800;margin:0 0 8px}
+.question label{display:block;color:var(--muted);padding:4px 0;cursor:pointer}
+.quiz button{margin-top:17px;background:var(--cyan);color:#041426;border:0;border-radius:9px;padding:11px 18px;font-weight:900;cursor:pointer}
+#result{font-weight:800;margin-left:12px;color:var(--gold)}
+.quote{font-size:clamp(1.35rem,3vw,2.2rem);font-weight:850;text-align:center;line-height:1.35;padding:40px 25px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#102b46,#102039)}
+.quote span{color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:var(--muted);font-size:.88rem}
+.backtop{position:fixed;right:18px;bottom:18px;background:var(--cyan);color:#041426;padding:9px 14px;border-radius:50px;font-weight:900;box-shadow:var(--shadow)}
+.hidden{display:none!important}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px;min-height:auto}.visual{min-height:300px}.cards{grid-template-columns:repeat(2,1fr)}nav{gap:10px}}
+@media(max-width:620px){.nav{flex-wrap:wrap}.menu-btn{display:block}nav{display:none;width:100%;padding:8px 0}nav.open{display:flex}nav a{padding:5px}.cards,.detail-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}h1{letter-spacing:-1.5px}.wrap{padding-left:17px;padding-right:17px}section{padding-top:55px;padding-bottom:55px}}
+</style>
+</head>
+<body>
+<header><div class="nav wrap">
+<a class="brand" href="#home">FUTURE<b>SCOPE</b></a>
+<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰ Menu</button>
+<nav id="navLinks"><a href="#overview">Overview</a><a href="#branches">Branches</a><a href="#physics">Physics</a><a href="#life">Life science</a><a href="#technology">Technology</a><a href="#environment">Environment</a><a href="#quiz">Quiz</a></nav>
+</div></header>
+
+<main>
+<div class="hero wrap" id="home">
+<div>
+<div class="kicker">A detailed learning encyclopedia</div>
+<h1>Understand the world through <span>science.</span></h1>
+<p class="lead">A broad, student-friendly guide to the ideas behind nature, matter, life, space and modern technology. Explore clear definitions, core principles, examples, important formulas and responsible uses.</p>
+<div class="actions"><a class="btn primary" href="#overview">Begin learning ↓</a><a class="btn" href="#branches">Browse all subjects</a></div>
+<div class="stats"><div class="stat"><strong>10+</strong><small>Major subject areas</small></div><div class="stat"><strong>40+</strong><small>Core concepts</small></div><div class="stat"><strong>1</strong><small>Learning hub</small></div></div>
+</div>
+<div class="visual" aria-label="Decorative glowing planet"><div class="globe"><span class="moon"></span></div></div>
+</div>
+
+<section class="wrap" id="overview">
+<div class="section-head"><div class="kicker">01 / Foundations</div><h2>What are science and technology?</h2><p>Science builds reliable explanations about the natural world. Technology applies knowledge, skills and design to solve practical problems.</p></div>
+<div class="detail-grid">
+<article class="detail"><h3>🔬 Science</h3><p>Science is a systematic way of learning about the universe through observation, measurement, experiments, reasoning and evidence. Scientific explanations are tested and can be revised when stronger evidence appears.</p><ul><li><b>Observation:</b> noticing and recording something carefully.</li><li><b>Question:</b> identifying what you want to understand.</li><li><b>Hypothesis:</b> a testable proposed explanation.</li><li><b>Experiment:</b> a planned test that gathers evidence.</li><li><b>Conclusion:</b> explaining what the evidence supports.</li></ul></article>
+<article class="detail"><h3>🛠️ Technology</h3><p>Technology includes tools, methods, systems and processes developed to meet human needs. It can be simple, such as a lever, or complex, such as a satellite network.</p><ul><li><b>Need:</b> identify a real problem or goal.</li><li><b>Design:</b> plan a possible solution.</li><li><b>Build:</b> create a model or working system.</li><li><b>Test:</b> check performance and safety.</li><li><b>Improve:</b> refine the design using results.</li></ul></article>
+</div>
+<div class="note"><b>Important distinction:</b> Science primarily seeks to understand how the world works; engineering and technology use knowledge to design solutions. They influence one another, but they are not exactly the same thing.</div>
+</section>
+
+<section class="wrap" id="branches">
+<div class="section-head"><div class="kicker">02 / Subject map</div><h2>Explore the major branches</h2><p>Use the search box or category buttons to find a topic. Select any subject card to jump to its detailed explanation.</p></div>
+<div class="topic-tools"><input class="search" id="topicSearch" type="search" placeholder="Search topics, e.g. gravity, cells, AI..." aria-label="Search topics"><button class="pill active" data-filter="all">All</button><button class="pill" data-filter="nature">Natural science</button><button class="pill" data-filter="applied">Applied science</button><button class="pill" data-filter="tech">Technology</button></div>
+<div class="cards" id="topicCards">
+<a class="card" data-category="nature" data-search="physics motion force energy gravity light sound electricity" href="#physics"><div class="emoji">⚛️</div><h3>Physics</h3><p>Study of matter, energy, motion, forces, waves and the laws that describe the physical universe.</p><span class="tag">Natural science</span></a>
+<a class="card" data-category="nature" data-search="chemistry atoms molecules elements compounds reactions" href="#chemistry"><div class="emoji">🧪</div><h3>Chemistry</h3><p>Study of substances, their structure, properties, transformations and the energy involved.</p><span class="tag">Natural science</span></a>
+<a class="card" data-category="nature" data-search="biology cells genetics evolution organisms plants animals" href="#life"><div class="emoji">🧬</div><h3>Biology</h3><p>Study of living organisms, their structure, functions, origins, interactions and diversity.</p><span class="tag">Natural science</span></a>
+<a class="card" data-category="nature" data-search="astronomy space stars planets galaxies universe" href="#space"><div class="emoji">🔭</div><h3>Astronomy & Space</h3><p>Study of celestial objects, space, cosmic history and the universe beyond Earth.</p><span class="tag">Natural science</span></a>
+<a class="card" data-category="applied" data-search="earth geology climate weather environment ecosystems" href="#environment"><div class="emoji">🌎</div><h3>Earth & Environmental Science</h3><p>Study of Earth's systems, resources, climate, ecosystems and human environmental impacts.</p><span class="tag">Natural & applied</span></a>
+<a class="card" data-category="tech" data-search="computer computing internet programming data networks" href="#computing"><div class="emoji">💻</div><h3>Computer Science</h3><p>Study of computation, algorithms, data, software, hardware and information systems.</p><span class="tag">Technology</span></a>
+<a class="card" data-category="tech" data-search="artificial intelligence machine learning neural networks" href="#ai"><div class="emoji">🤖</div><h3>Artificial Intelligence</h3><p>Methods that enable computers to perform tasks involving patterns, language and decisions.</p><span class="tag">Technology</span></a>
+<a class="card" data-category="applied" data-search="engineering design structures machines electronics" href="#engineering"><div class="emoji">⚙️</div><h3>Engineering</h3><p>Applying mathematics and science to design, build, test and improve systems and structures.</p><span class="tag">Applied science</span></a>
+<a class="card" data-category="applied" data-search="energy electricity solar wind renewable power" href="#energy"><div class="emoji">⚡</div><h3>Energy Science</h3><p>Study of energy forms, conversion, electricity, power generation and efficient use.</p><span class="tag">Applied science</span></a>
+</div>
+</section>
+
+<section class="wrap" id="physics">
+<div class="section-head"><div class="kicker">03 / Natural science</div><h2>Physics: understanding matter and energy</h2><p>Physics looks for patterns and laws that explain how objects and energy behave, from tiny particles to galaxies.</p></div>
+<div class="detail-grid">
+<article class="detail"><h3>Motion and mechanics</h3><p><b>Mechanics</b> studies motion and the forces that can change it. Distance is the total path travelled; displacement is the change in position in a particular direction. Speed is distance per time, while velocity is displacement per time.</p><div class="formula">Speed = distance ÷ time</div><div class="formula">Acceleration = change in velocity ÷ time</div><p><b>Newton's first law:</b> an object maintains its state of rest or uniform straight-line motion unless acted on by a net external force.</p><p><b>Newton's second law:</b> the net force on an object equals its mass multiplied by its acceleration.</p><div class="formula">F = m × a</div><p><b>Newton's third law:</b> when two objects interact, each exerts a force on the other that is equal in magnitude and opposite in direction.</p></article>
+<article class="detail"><h3>Work, energy and power</h3><p>Work is done when a force causes displacement in its direction. Energy is the capacity of a system to cause change or do work. Power describes how quickly work is done or energy is transferred.</p><div class="formula">Work = force × displacement (same direction)</div><div class="formula">Kinetic energy = ½ × mass × speed²</div><div class="formula">Gravitational potential energy = m × g × h</div><div class="formula">Power = work ÷ time</div><p>Energy can be transferred or transformed. In an isolated system, total energy is conserved, although some energy may become less useful for a particular task.</p></article>
+<article class="detail"><h3>Gravity and the universe</h3><p>Gravity is an attractive interaction between masses. Near Earth's surface, objects in free fall accelerate downward at approximately 9.8 m/s², ignoring air resistance. The value varies slightly with location.</p><div class="formula">Weight = mass × gravitational field strength</div><p>Mass measures inertia and is measured in kilograms. Weight is a force and is measured in newtons. They are related but are not the same quantity.</p></article>
+<article class="detail"><h3>Waves, sound and light</h3><p>A wave transfers energy from one place to another without requiring a net transfer of matter. Sound is a mechanical wave and needs a medium. Light is an electromagnetic wave and can travel through a vacuum.</p><div class="formula">Wave speed = frequency × wavelength</div><p>Reflection is the bouncing back of a wave. Refraction is a change in direction caused by a change in wave speed. Diffraction is the spreading of waves around obstacles or through openings.</p></article>
+<article class="detail"><h3>Electricity and magnetism</h3><p>Electric charge is a property of matter. Electric current is the rate of flow of charge. Voltage is the energy transferred per unit charge, and resistance describes opposition to current.</p><div class="formula">V = I × R</div><p>Magnetic fields are produced by magnets and moving electric charges. Electricity and magnetism are linked and together form electromagnetism.</p></article>
+<article class="detail"><h3>Heat and thermodynamics</h3><p>Temperature relates to the average random kinetic energy of particles. Heat is energy transferred because of a temperature difference. It can move by conduction, convection or radiation.</p><p>Thermodynamics studies heat, work, temperature and energy. Heat naturally flows from a hotter object to a cooler one unless energy is supplied to drive the reverse process.</p></article>
+</div>
+</section>
+
+<section class="wrap" id="chemistry">
+<div class="section-head"><div class="kicker">04 / Natural science</div><h2>Chemistry: the science of substances</h2><p>Chemistry explains what matter is made of, why substances have particular properties and how they change during reactions.</p></div>
+<div class="detail-grid">
+<article class="detail"><h3>Atoms and elements</h3><p>An atom is the smallest unit of an element that retains that element's chemical identity. It has a nucleus containing protons and usually neutrons, with electrons occupying regions around the nucleus.</p><p>An element contains only one type of atom, defined by its number of protons. The periodic table arranges elements by atomic number and recurring chemical properties.</p></article>
+<article class="detail"><h3>Molecules and compounds</h3><p>A molecule is a group of atoms held together by chemical bonds. A compound is a substance containing two or more different elements chemically combined in fixed proportions. Some compounds form molecules; others form extended ionic structures.</p><p>For example, water has the formula H₂O: each water molecule contains two hydrogen atoms and one oxygen atom.</p></article>
+<article class="detail"><h3>Chemical reactions</h3><p>A chemical reaction rearranges atoms to form new substances. Reactants are the starting substances; products are the substances formed. Atoms are conserved in ordinary chemical reactions, so balanced equations have the same number of each type of atom on both sides.</p><div class="formula">2H₂ + O₂ → 2H₂O</div><p>This equation represents hydrogen reacting with oxygen to form water.</p></article>
+<article class="detail"><h3>Acids, bases and pH</h3><p>In water, acids increase the concentration of hydrogen ions, while bases reduce that concentration or accept hydrogen ions, depending on the definition used. The pH scale describes acidity and alkalinity in aqueous solutions.</p><p>At about 25°C, pH 7 is neutral; values below 7 are acidic and values above 7 are alkaline. The scale is logarithmic, so a one-unit change represents a tenfold change in hydrogen-ion activity.</p></article>
+<article class="detail"><h3>States of matter</h3><p>Common states include solid, liquid and gas. Solids maintain a shape and volume; liquids maintain volume but take the shape of their container; gases expand to fill their container. Plasma is an ionized gas found in stars and some other environments.</p><p>Melting, freezing, evaporation, condensation, sublimation and deposition are changes of state.</p></article>
+<article class="detail"><h3>Mixtures and separation</h3><p>A mixture contains substances physically combined rather than chemically bonded in a fixed ratio. Mixtures can often be separated using physical properties.</p><ul><li><b>Filtration:</b> separates an insoluble solid from a fluid.</li><li><b>Evaporation:</b> removes a solvent to leave dissolved material.</li><li><b>Distillation:</b> separates substances using differences in boiling points.</li><li><b>Chromatography:</b> separates components by their different movement through materials.</li></ul></article>
+</div>
+</section>
+
+<section class="wrap" id="life">
+<div class="section-head"><div class="kicker">05 / Natural science</div><h2>Biology: understanding living things</h2><p>Biology explores the structure, function, growth, origin, evolution and distribution of living organisms.</p></div>
+<div class="detail-grid">
+<article class="detail"><h3>The cell: basic unit of life</h3><p>Cells are the basic structural and functional units of living organisms. Some organisms consist of one cell; others contain many specialized cells.</p><ul><li><b>Cell membrane:</b> controls movement of substances into and out of the cell.</li><li><b>Cytoplasm:</b> where many cellular reactions occur.</li><li><b>Nucleus:</b> contains most of the cell's genetic material in eukaryotes.</li><li><b>Mitochondria:</b> carry out much of the aerobic respiration that releases usable energy.</li><li><b>Chloroplasts:</b> in plants and algae, capture light energy for photosynthesis.</li></ul></article>
+<article class="detail"><h3>Photosynthesis and respiration</h3><p>Photosynthesis converts light energy into chemical energy stored in organic molecules. In plants, algae and some bacteria, it uses carbon dioxide and water and releases oxygen.</p><div class="formula">Carbon dioxide + water + light → glucose + oxygen</div><p>Cellular respiration releases energy from molecules such as glucose. Aerobic respiration uses oxygen and transfers energy to ATP, which cells use to power many processes.</p></article>
+<article class="detail"><h3>Genetics and DNA</h3><p>DNA is a molecule that stores hereditary information. A gene is a region of DNA that contributes to a functional product, often a protein or functional RNA. Different versions of a gene are called alleles.</p><p>Inheritance is the transmission of genetic information from parents to offspring. Traits are often influenced by multiple genes and by the environment.</p></article>
+<article class="detail"><h3>Evolution and adaptation</h3><p>Evolution is change in inherited characteristics of populations over generations. Natural selection occurs when inherited variations affect survival or reproduction, causing some variants to become more common over time.</p><p>An adaptation is an inherited feature that improves reproductive success in a particular environment. Individuals do not evolve because they decide they need a trait; populations evolve across generations.</p></article>
+<article class="detail"><h3>Human body systems</h3><p>The human body contains interacting organ systems. The digestive system breaks food into absorbable substances; the respiratory system exchanges oxygen and carbon dioxide; the circulatory system transports materials; and the nervous system coordinates rapid responses.</p><p>The skeletal and muscular systems support movement. The excretory system removes wastes and helps regulate water and salt balance. The immune system helps defend the body against pathogens.</p></article>
+<article class="detail"><h3>Ecology and ecosystems</h3><p>Ecology studies relationships among organisms and between organisms and their environments. An ecosystem includes living communities and non-living factors such as water, air, soil and sunlight.</p><p>Producers capture energy, consumers obtain energy by eating organisms, and decomposers break down dead material and recycle nutrients. Food webs show interconnected feeding relationships.</p></article>
+</div>
+</section>
+
+<section class="wrap" id="space">
+<div class="section-head"><div class="kicker">06 / Beyond Earth</div><h2>Astronomy and space science</h2><p>Astronomy uses observations, mathematics and physics to investigate objects and events beyond Earth's atmosphere.</p></div>
+<div class="detail-grid">
+<article class="detail"><h3>Stars and galaxies</h3><p>A star is a massive, luminous ball of hot plasma held together by gravity. Most stars produce energy through nuclear fusion in their cores. A galaxy is a vast system of stars, gas, dust and dark matter bound by gravity.</p><p>Our Sun is a star in the Milky Way galaxy. Stars vary in mass, temperature, brightness and life cycle.</p></article>
+<article class="detail"><h3>Planets and the Solar System</h3><p>The Solar System consists of the Sun and the objects gravitationally bound to it, including eight planets, dwarf planets, moons, asteroids and comets. Planets orbit the Sun in paths called orbits.</p><p>Earth is the third planet from the Sun and the only world currently known to support life.</p></article>
+<article class="detail"><h3>Moon phases and eclipses</h3><p>The Moon's phases occur because we see different portions of its sunlit half as it orbits Earth. A solar eclipse occurs when the Moon passes between Earth and the Sun. A lunar eclipse occurs when Earth is between the Sun and the Moon, and Earth's shadow falls on the Moon.</p><p>Eclipses do not happen every month because the Moon's orbit is tilted relative to Earth's orbit around the Sun.</p></article>
+<article class="detail"><h3>Space exploration</h3><p>Satellites observe Earth, support communication and navigation, and study space. Robotic probes investigate planets and other objects. Human spaceflight studies how people and equipment operate beyond Earth.</p><div class="note">Never look directly at the Sun, including during a solar eclipse. Safe viewing requires specially designed, certified solar viewers or indirect projection methods.</div></article>
+</div>
+</section>
+
+<section class="wrap" id="technology">
+<div class="section-head"><div class="kicker">07 / Human innovation</div><h2>Technology: tools that extend what we can do</h2><p>Technology combines knowledge, design and practical skills. Its effects depend on how systems are designed, used and governed.</p></div>
+<div class="detail-grid">
+<article class="detail" id="computing"><h3>💻 Computers and computing</h3><p>A computer is an electronic system that accepts input, processes data according to instructions, stores information and produces output. Hardware is the physical equipment; software is the set of programs and instructions.</p><ul><li><b>CPU:</b> executes instructions and coordinates processing.</li><li><b>RAM:</b> temporary working memory used by active programs.</li><li><b>Storage:</b> keeps data when power is off.</li><li><b>Operating system:</b> manages hardware and provides services to applications.</li></ul></article>
+<article class="detail"><h3>🌐 Internet and networks</h3><p>A computer network connects devices so they can exchange data. The internet is a global network of interconnected networks that communicate using shared protocols, including the Internet Protocol suite.</p><p>The World Wide Web is a service that uses the internet. Websites are accessed with browsers, typically using HTTP or HTTPS. The web and the internet are related but not identical.</p></article>
+<article class="detail" id="ai"><h3>🤖 Artificial intelligence</h3><p>Artificial intelligence (AI) is a broad area of computing focused on systems that perform tasks commonly associated with human intelligence, such as recognizing patterns, processing language, planning or making predictions.</p><p><b>Machine learning</b> is a group of methods in which systems learn patterns from data. A model is trained using data and an objective, then evaluated on data it has not seen during training.</p><p>AI systems can make mistakes, reflect limitations in their training data and produce confident-sounding incorrect information. Important uses require human judgment, testing and oversight.</p></article>
+<article class="detail"><h3>📱 Communication technology</h3><p>Communication systems transmit information from a sender to a receiver. They may use electrical signals, radio waves, optical fibres or satellites. Digital systems encode information as bits, commonly represented as 0s and 1s.</p><p>Bandwidth describes a channel's capacity, while latency describes delay. Reliable communication also depends on protocols, error detection and network design.</p></article>
+<article class="detail" id="engineering"><h3>⚙️ Engineering and design</h3><p>Engineering applies scientific and mathematical knowledge to create solutions under real constraints such as cost, safety, materials, time and environmental impact.</p><ul><li><b>Civil:</b> buildings, bridges, roads and water systems.</li><li><b>Mechanical:</b> machines, motion, materials and thermal systems.</li><li><b>Electrical:</b> circuits, power and electronic systems.</li><li><b>Computer:</b> computing hardware and integrated systems.</li><li><b>Biomedical:</b> devices and technologies used in healthcare.</li></ul></article>
+<article class="detail"><h3>🦾 Robotics and automation</h3><p>A robot is a programmable machine that can sense, process information and perform actions. Many robots combine sensors, control systems, actuators and software.</p><p>Automation uses technology to perform tasks with reduced continuous human control. Robots are useful in manufacturing, research, agriculture, exploration and some healthcare settings.</p></article>
+</div>
+</section>
+
+<section class="wrap" id="energy">
+<div class="section-head"><div class="kicker">08 / Powering society</div><h2>Energy, electricity and modern power</h2><p>Energy systems convert primary energy sources into useful forms such as electricity, heat and motion.</p></div>
+<div class="detail-grid">
+<article class="detail"><h3>Forms of energy</h3><p>Common forms include kinetic, gravitational potential, elastic potential, chemical, thermal, electrical, nuclear and radiant energy. These forms can be transferred and transformed from one to another.</p><p>Energy is measured in joules (J). Power is the rate of energy transfer and is measured in watts (W), where one watt equals one joule per second.</p></article>
+<article class="detail"><h3>Electric circuits</h3><p>An electric circuit is a closed path through which current can flow. A simple circuit may contain a source, conducting wires and a load such as a lamp. A switch opens or closes the path.</p><div class="formula">Electrical power = voltage × current (P = V × I)</div><p>In a series circuit, components share one current path. In a parallel circuit, components are connected across the same two points and have separate branches.</p></article>
+<article class="detail"><h3>Renewable energy</h3><p>Renewable energy comes from sources replenished naturally on human timescales. Examples include sunlight, wind, flowing water, geothermal heat and sustainably managed bioenergy.</p><p>Solar panels convert light into electrical energy. Wind turbines convert some of the kinetic energy of moving air into electricity. Hydroelectric systems use moving water to drive turbines.</p></article>
+<article class="detail"><h3>Non-renewable energy</h3><p>Coal, oil and natural gas are fossil fuels formed over geological timescales. Nuclear power commonly uses energy released through nuclear fission. These sources have different costs, reliability characteristics and environmental impacts.</p><p>Energy planning considers emissions, land and water use, safety, reliability, affordability, storage and the ability to meet demand.</p></article>
+</div>
+</section>
+
+<section class="wrap" id="environment">
+<div class="section-head"><div class="kicker">09 / Our shared home</div><h2>Earth and environmental science</h2><p>Earth science examines the planet's materials and processes. Environmental science studies interactions between natural systems and human activity.</p></div>
+<div class="detail-grid">
+<article class="detail"><h3>Earth's major systems</h3><p>Earth can be studied through connected systems: the geosphere (solid Earth), hydrosphere (water), atmosphere (gases surrounding Earth) and biosphere (living organisms). Changes in one system can affect the others.</p></article>
+<article class="detail"><h3>Weather and climate</h3><p>Weather describes short-term atmospheric conditions such as temperature, wind and rainfall. Climate describes patterns and averages of weather over long periods, commonly assessed over decades.</p><p>Climate is influenced by incoming solar energy, atmospheric composition, oceans, ice, land surfaces and natural variability.</p></article>
+<article class="detail"><h3>Biodiversity and conservation</h3><p>Biodiversity includes variation among genes, species and ecosystems. It supports ecosystem functions such as pollination, nutrient cycling, soil formation and water purification.</p><p>Habitat loss, pollution, invasive species, overexploitation and climate change can place pressure on biodiversity. Conservation aims to protect species, habitats and ecological processes.</p></article>
+<article class="detail"><h3>Pollution and sustainability</h3><p>Pollution occurs when harmful substances or forms of energy enter the environment. Air, water, soil, noise and light pollution can affect ecosystems and human well-being.</p><p>Sustainability means meeting present needs while protecting the ability of future generations to meet theirs. It involves environmental protection, social well-being and responsible economic choices.</p></article>
+</div>
+</section>
+
+<section class="wrap" id="scientific-method">
+<div class="section-head"><div class="kicker">10 / How knowledge is built</div><h2>The scientific method and fair testing</h2><p>Scientific work is not always a perfectly straight sequence, but careful investigation often includes these connected practices.</p></div>
+<div class="detail">
+<div class="timeline">
+<article><h3>1. Ask a focused question</h3><p>Make the question specific enough to investigate with available observations or measurements.</p></article>
+<article><h3>2. Research existing knowledge</h3><p>Read reliable sources and learn what is already known. This helps refine the question and avoid repeating errors.</p></article>
+<article><h3>3. Form a testable hypothesis</h3><p>State a proposed explanation or prediction that evidence could support or challenge.</p></article>
+<article><h3>4. Plan a fair investigation</h3><p>Identify the independent variable, dependent variable and controlled variables. Use suitable equipment and safe procedures.</p></article>
+<article><h3>5. Collect and analyze data</h3><p>Record measurements accurately, repeat trials when appropriate, look for patterns and consider uncertainty.</p></article>
+<article><h3>6. Draw a conclusion and communicate</h3><p>Explain what the evidence supports, identify limitations and share methods and results so others can evaluate the work.</p></article>
+</div>
+<div class="note"><b>Remember:</b> A hypothesis is not proven forever by one experiment. Scientific confidence grows when many lines of reliable evidence support an explanation.</div>
+</div>
+</section>
+
+<section class="wrap" id="responsibility">
+<div class="section-head"><div class="kicker">11 / Responsible innovation</div><h2>Benefits, challenges and responsibility</h2><p>Scientific and technological progress can improve lives, but good decisions require attention to evidence, fairness, safety and long-term effects.</p></div>
+<div class="cards">
+<article class="card"><div class="emoji">🏥</div><h3>Health and well-being</h3><p>Medical research, clean water systems, diagnostics and communication tools can support public health and access to care.</p></article>
+<article class="card"><div class="emoji">📚</div><h3>Education and access</h3><p>Digital learning can expand access to information, while unequal connectivity and device access can deepen existing gaps.</p></article>
+<article class="card"><div class="emoji">🔐</div><h3>Privacy and security</h3><p>Personal data should be collected and handled responsibly. Strong security practices help protect systems and information.</p></article>
+<article class="card"><div class="emoji">⚖️</div><h3>Fairness and inclusion</h3><p>Technology should be evaluated for who benefits, who may be excluded and whether systems treat people fairly.</p></article>
+<article class="card"><div class="emoji">🌿</div><h3>Environmental impact</h3><p>Devices and infrastructure use energy and materials. Repair, reuse, recycling and efficient design can reduce waste.</p></article>
+<article class="card"><div class="emoji">🧭</div><h3>Critical thinking</h3><p>Check the source, evidence, date and context of claims. A scientific-looking statement is not automatically reliable.</p></article>
+</div>
+</section>
+
+<section class="wrap" id="glossary">
+<div class="section-head"><div class="kicker">12 / Revision guide</div><h2>Key science vocabulary</h2><p>Open each heading to review a concise definition.</p></div>
+<details class="accordion"><summary>Atom</summary><div class="inside">The smallest unit of an element that retains the element's chemical identity.</div></details>
+<details class="accordion"><summary>Energy</summary><div class="inside">A measurable property of a system that can be transferred or transformed and is conserved in an isolated system.</div></details>
+<details class="accordion"><summary>Force</summary><div class="inside">An interaction that can change an object's motion; force is a vector and is measured in newtons.</div></details>
+<details class="accordion"><summary>Gene</summary><div class="inside">A region of DNA that contributes to a functional product, often a protein or functional RNA.</div></details>
+<details class="accordion"><summary>Hypothesis</summary><div class="inside">A proposed explanation or prediction that can be tested through investigation.</div></details>
+<details class="accordion"><summary>Algorithm</summary><div class="inside">A defined sequence of steps for solving a problem or completing a computation.</div></details>
+<details class="accordion"><summary>Ecosystem</summary><div class="inside">A community of organisms interacting with one another and with the non-living parts of their environment.</div></details>
+<details class="accordion"><summary>Renewable resource</summary><div class="inside">A resource that is replenished naturally on a timescale relevant to its use, provided it is managed appropriately.</div></details>
+</section>
+
+<section class="wrap" id="quiz">
+<div class="section-head"><div class="kicker">13 / Check your understanding</div><h2>Quick knowledge quiz</h2><p>Choose one answer for each question, then check your score.</p></div>
+<div class="quiz">
+<h3>Test what you have learned</h3>
+<form id="quizForm">
+<div class="question"><p>1. What does physics mainly study?</p><label><input type="radio" name="q1" value="a"> Living organisms only</label><label><input type="radio" name="q1" value="b"> Matter, energy and their interactions</label><label><input type="radio" name="q1" value="c"> Languages and literature</label></div>
+<div class="question"><p>2. What is the basic structural and functional unit of life?</p><label><input type="radio" name="q2" value="a"> Cell</label><label><input type="radio" name="q2" value="b"> Planet</label><label><input type="radio" name="q2" value="c"> Mineral</label></div>
+<div class="question"><p>3. Which gas do plants take in for photosynthesis?</p><label><input type="radio" name="q3" value="a"> Oxygen</label><label><input type="radio" name="q3" value="b"> Helium</label><label><input type="radio" name="q3" value="c"> Carbon dioxide</label></div>
+<div class="question"><p>4. What is the internet?</p><label><input type="radio" name="q4" value="a"> A single website</label><label><input type="radio" name="q4" value="b"> A global network of interconnected networks</label><label><input type="radio" name="q4" value="c"> A type of computer screen</label></div>
+<div class="question"><p>5. Which is a renewable energy source?</p><label><input type="radio" name="q5" value="a"> Coal</label><label><input type="radio" name="q5" value="b"> Petroleum</label><label><input type="radio" name="q5" value="c"> Sunlight</label></div>
+<button type="submit">Check my answers</button><span id="result" aria-live="polite"></span>
+</form>
+</div>
+</section>
+
+<section class="wrap"><div class="quote">Stay curious. Ask better questions. Follow the <span>evidence.</span></div></section>
+</main>
+<footer><b>FUTURESCOPE</b> · Science & Technology Learning Encyclopedia<br>Educational project created with HTML, CSS and JavaScript.<br><small>Learning note: this is an introductory guide, not an exhaustive university-level textbook. Check trusted textbooks and scientific institutions for deeper study.</small></footer>
+<a class="backtop" href="#home">↑ Top</a>
+<script>
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const search=document.getElementById('topicSearch'),cards=[...document.querySelectorAll('#topicCards .card')],pills=[...document.querySelectorAll('[data-filter]')];
+let active='all';
+function filterCards(){const term=search.value.toLowerCase().trim();cards.forEach(card=>{const matchesCategory=active==='all'||card.dataset.category===active;const matchesText=(card.dataset.search+' '+card.innerText).toLowerCase().includes(term);card.classList.toggle('hidden',!(matchesCategory&&matchesText));});}
+search.addEventListener('input',filterCards);
+pills.forEach(p=>p.addEventListener('click',()=>{pills.forEach(x=>x.classList.remove('active'));p.classList.add('active');active=p.dataset.filter;filterCards();}));
+document.getElementById('quizForm').addEventListener('submit',e=>{e.preventDefault();const answers={q1:'b',q2:'a',q3:'c',q4:'b',q5:'c'};let score=0;for(const [q,a] of Object.entries(answers)){const chosen=document.querySelector(`input[name="${q}"]:checked`);if(chosen&&chosen.value===a)score++;}document.getElementById('result').textContent=`Your score: ${score}/5`;});
+</script>
+</body>
+</html>
